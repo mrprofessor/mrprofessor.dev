@@ -2,13 +2,16 @@
 
 VERSION ?= latest
 
+# Hugo needs Dart Sass on PATH. If it is missing, borrow one from nix.
+HUGO := $(shell command -v sass >/dev/null 2>&1 && echo hugo || echo "nix shell nixpkgs\#dart-sass -c hugo")
+
 build:
   # hugo --destination docs --minify
-	hugo --destination docs
+	$(HUGO) --destination docs
 	cp static/CNAME docs/
 
 run:
-	hugo server
+	$(HUGO) server
 
 clean:
 	rm -rvf docs

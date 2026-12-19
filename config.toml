@@ -1,5 +1,5 @@
 baseURL = "https://mrprofessor.dev/"
-languageCode = "en-us"
+locale = "en-us"
 DefaultContentLanguage = "en"
 
 pygmentsCodefences = true
@@ -47,6 +47,6 @@ publishDir = "docs"
 
 [languages]
   [languages.en]
-    languageName = "English"
-    languageCode = "en-us"
+    label = "English"
+    locale = "en-us"
     weight = 1
