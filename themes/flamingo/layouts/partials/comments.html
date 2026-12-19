@@ -1,10 +1,18 @@
-<div>
-    <script src="https://utteranc.es/client.js"
-            repo="mrprofessor/mrprofessor.dev"
-            issue-term="pathname"
-            label="mrprofessor.dev"
-            theme="github-light"
-            crossorigin="anonymous"
-            async>
+<div id="comments">
+    <!-- Loaded from JS so the comment box can match the saved light/dark choice. -->
+    <script>
+        (function () {
+            var dark = false;
+            try { dark = localStorage.getItem('theme') === 'dark'; } catch (e) {}
+            var s = document.createElement('script');
+            s.src = 'https://utteranc.es/client.js';
+            s.async = true;
+            s.crossOrigin = 'anonymous';
+            s.setAttribute('repo', 'mrprofessor/mrprofessor.dev');
+            s.setAttribute('issue-term', 'pathname');
+            s.setAttribute('label', 'mrprofessor.dev');
+            s.setAttribute('theme', dark ? 'github-dark' : 'github-light');
+            document.getElementById('comments').appendChild(s);
+        })();
     </script>
 </div>

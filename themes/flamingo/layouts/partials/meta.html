@@ -41,9 +41,9 @@
 
 
 <meta property="og:locale" content="{{ .Language.Lang }}">
-<meta name="language" content="{{ .Language.LanguageName }}">
+<meta name="language" content="{{ .Language.Label }}">
 {{ range .AllTranslations }}
-    <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}" title="{{ .Language.LanguageName }}">
+    <link rel="alternate" hreflang="{{ .Language.Lang }}" href="{{ .Permalink }}" title="{{ .Language.Label }}">
  {{ end }}
 
 
@@ -150,7 +150,7 @@
 <!--<link rel="manifest" href="{{ .Site.BaseURL }}manifest.json" />-->
 
 <!-- Theme Color -->
-<meta name="theme-color" content="#141414" />
+<meta name="theme-color" content="#fefefe" />
 <meta name="msapplication-TileColor" content="#141414" />
 
 <meta name="keywords" content="" />

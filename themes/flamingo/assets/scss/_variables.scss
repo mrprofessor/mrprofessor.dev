@@ -7,22 +7,55 @@ $content-title-font-size: 1.275rem;
 $layout-max-width: 56rem;
 $nav-font-size: 1.025rem;
 
-$primary-color: #333;
-$subscript-color: #666;
-$background-color: #fefefe;
-$blockquote-background-color: #f9f9f9;
+// Colors live in CSS custom properties so the palette can switch at runtime.
+// Light is the default. Dark applies while the header toggle is checked.
+// The switch itself is pure CSS (:has); a few lines of JS only remember it.
+:root {
+    color-scheme: light;
 
-$border-color: #e6e6e6;
-$link-color: #f93a3a;
+    --primary-color: #333;
+    --subscript-color: #666;
+    --background-color: #fefefe;
+    --panel-color: #f9f9f9;
+    --border-color: #e6e6e6;
+    --code-border-color: #ddd;
+    --link-color: #f93a3a;
+    --active-link-color: red;
+    --toc-background: #fefdf6;
+    --card-background: transparent;
+}
+
+// Dark: the light page flipped. Neutral greys, same red.
+:root:has(#theme-toggle:checked) {
+    color-scheme: dark;
+    --primary-color: #ddd;
+    --subscript-color: #999;
+    --background-color: #111;
+    --panel-color: #1b1b1b;
+    --border-color: #2a2a2a;
+    --code-border-color: #2a2a2a;
+    --link-color: #ff5555;
+    --active-link-color: #ff5555;
+    --toc-background: #1b1b1b;
+    --card-background: #1b1b1b;
+}
+
+$primary-color: var(--primary-color);
+$subscript-color: var(--subscript-color);
+$background-color: var(--background-color);
+$blockquote-background-color: var(--panel-color);
+
+$border-color: var(--border-color);
+$link-color: var(--link-color);
 $post-title-color: $primary-color;
 $post-link-color: $link-color;
-$active-link-color: red;
+$active-link-color: var(--active-link-color);
 
-$toc-border: #f93a3a;
-$toc-background: #fefdf6;
+$toc-border: $link-color;
+$toc-background: var(--toc-background);
 
 $code-background: $blockquote-background-color;
-$code-color: darkyellow;
+$code-color: inherit; // was "darkyellow", which is not a real color
 
 $horizontal-layout-padding: 1.3125rem;
 $vertical-layout-padding: 2.625rem;

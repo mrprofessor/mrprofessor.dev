@@ -2,6 +2,36 @@
   color: $active-link-color;
 }
 
+// Light/dark switch. The checkbox is hidden but stays focusable.
+.theme-toggle {
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  font-size: $nav-font-size;
+  color: $subscript-color;
+
+  input {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+  span::after {
+    content: "◐ dark";
+  }
+  input:checked + span::after {
+    content: "◑ light";
+  }
+  input:focus-visible + span {
+    outline: 1px solid;
+    outline-offset: 4px;
+  }
+}
+
+.theme-toggle:hover {
+  color: $link-color;
+}
+
 .disabled-link {
   cursor: not-allowed;
   opacity: 0.5;

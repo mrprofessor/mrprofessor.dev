@@ -174,7 +174,7 @@ nav {
 }
 
 .post-image {
-    @include full-width-mobile
+    @include full-width-mobile;
     img {
         width:100%;
         box-shadow: 0 3px 6px rgba(0,0,0,0.16), 0 3px 6px rgba(0,0,0,0.23);
@@ -217,10 +217,10 @@ nav {
 }
 
 .highlight {
-    @include full-width-mobile
+    @include full-width-mobile;
     pre {
         line-height: 1.2rem;
-        border: 1px solid #ddd;
+        border: 1px solid var(--code-border-color);
         border-radius: 5px;
         overflow: auto;
         padding: $horizontal-layout-padding;
@@ -285,9 +285,4 @@ time {
     .heading {
         color: $subscript-color;
     }
-}
-
-
-@media (prefers-color-scheme: dark) {
-    // Automatically switch to dark mode, a good thing??
 }
